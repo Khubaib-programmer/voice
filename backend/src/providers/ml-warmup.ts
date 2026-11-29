@@ -2,7 +2,7 @@ import { config } from "../config.js";
 
 export type MlWarmupState = "starting" | "ready" | "unavailable";
 
-const RETRY_COOLDOWN_MS = 15_000;
+const RETRY_COOLDOWN_MS = 3_000;
 const HEALTH_TIMEOUT_MS = 120_000;
 
 let state: MlWarmupState = "starting";

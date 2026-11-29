@@ -55,7 +55,9 @@ describe("ML service warm-up state", () => {
     expect(getMlWarmupState()).toBe("unavailable");
     expect(getMlWarmupState()).toBe("unavailable");
     expect(fetch).toHaveBeenCalledTimes(1);
-    vi.advanceTimersByTime(15_000);
+    vi.advanceTimersByTime(2_999);
+    expect(fetch).toHaveBeenCalledTimes(1);
+    vi.advanceTimersByTime(1);
     vi.mocked(fetch).mockResolvedValueOnce(healthResponse());
     expect(getMlWarmupState()).toBe("starting");
     await settleProbe();

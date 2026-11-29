@@ -247,7 +247,7 @@ The documented grouped test evaluation reports **96.9% accuracy** and **0.9676 m
 - Odia transcription has not been independently verified.
 - Browser speech synthesis requires a matching voice on the user's device. Vaani does not silently substitute an English voice for an Indic language.
 - Speech and translation depend on Groq account access, quotas, and service availability.
-- Render services may have startup delays. No keep-alive polling is used.
+- Opening the app immediately requests the API and starts the ML health check; language detection waits until the model is ready. Render services that have been idle may still take time to wake. No keep-alive polling is used.
 
 ## Future improvements
 

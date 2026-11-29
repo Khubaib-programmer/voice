@@ -97,6 +97,12 @@ export default function App() {
       return;
     }
     if (detectionText === text) return;
+    if (mlWarmup !== "ready") {
+      setDetection(null);
+      setDetectionError("");
+      setDetectionBusy(false);
+      return;
+    }
     setDetection(null);
     setDetectionError("");
     setDetectionBusy(true);
@@ -114,7 +120,7 @@ export default function App() {
       });
     }, 400);
     return () => window.clearTimeout(timeout);
-  }, [text, user, detectionText]);
+  }, [text, user, detectionText, mlWarmup]);
 
   useEffect(() => {
     mountedRef.current = true;
@@ -468,7 +474,7 @@ export default function App() {
               <textarea aria-label="Your message" value={text} maxLength={10_000} onChange={(event) => { setText(event.target.value); setDetection(null); setDetectionText(""); setResult(null); setError(""); stopPlayback(); }} placeholder="Type a message or record your voice…" className="field min-h-[150px] flex-1 resize-none px-4 py-3 text-[15px] leading-7 placeholder:text-sand/50 focus:ring-0" />
               <section aria-live="polite" className={`glass-detection mt-4 rounded-2xl px-4 py-3 ${detection?.language === "unknown" ? "is-unknown" : ""}`}>
                 <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 text-xs">
-                  <span className="font-medium text-warm-white">{detectionBusy ? "Detecting language…" : detectionStatus(detection)}</span>
+                  <span className="font-medium text-warm-white">{detectionBusy ? "Detecting language…" : text.trim() && mlWarmup !== "ready" ? "Language detection will start when the model is ready." : detectionStatus(detection)}</span>
                   {detection && <span className="text-sand">{modelScoreLabel(detection)}</span>}
                 </div>
                 <div className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-[10px] text-sand/75">
